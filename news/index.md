@@ -1,6 +1,14 @@
 # Changelog
 
+## mpindex 0.3.2
+
+- [`save_mpi()`](https://yng-me.github.io/mpindex/reference/save_mpi.md)
+  now formats the MPI sheet with fixed decimal precision: 2 for
+  headcount ratio and intensity, 3 for MPI.
+
 ## mpindex 0.3.1
+
+CRAN release: 2026-10-04
 
 - Fixed ordering of indicators as defined in the specification file.
 - Removed `stringr` and pipe “\|\>” dependencies.
@@ -19,8 +27,9 @@ CRAN release: 2026-06-15
   now uses a new
   [`deprived()`](https://yng-me.github.io/mpindex/reference/deprived.md)
   helper for inline deprivation cutoffs. The previous
-  `.deprivation_profile` list workflow is available via the new
-  [`compute_mpi_from_profile()`](https://yng-me.github.io/mpindex/reference/compute_mpi_from_profile.md).
+  `.deprivation_profile` list workflow is still supported: pass
+  [`define_deprivation()`](https://yng-me.github.io/mpindex/reference/define_deprivation.md)
+  results as elements of `deprivations`.
 - [`define_deprivation()`](https://yng-me.github.io/mpindex/reference/define_deprivation.md)
   replaces the boolean `.collapse` argument with `.collapse_fn` — pass a
   function (e.g. `max`) instead of `TRUE`.
@@ -32,8 +41,7 @@ CRAN release: 2026-06-15
   [`define_mpi_specs()`](https://yng-me.github.io/mpindex/reference/define_mpi_specs.md)
   changed from `">"` to `"__"`.
 - `.mpi_specs` is now required in
-  [`define_deprivation()`](https://yng-me.github.io/mpindex/reference/define_deprivation.md),
-  [`compute_mpi_from_profile()`](https://yng-me.github.io/mpindex/reference/compute_mpi_from_profile.md),
+  [`define_deprivation()`](https://yng-me.github.io/mpindex/reference/define_deprivation.md)
   and
   [`save_mpi()`](https://yng-me.github.io/mpindex/reference/save_mpi.md).
   The `getOption("mpi_specs")` default has been removed — pass the
@@ -57,11 +65,6 @@ CRAN release: 2026-06-15
   — single-call API with inline
   [`deprived()`](https://yng-me.github.io/mpindex/reference/deprived.md)
   cutoffs and a `by` argument for disaggregation.
-- [`compute_mpi_from_profile()`](https://yng-me.github.io/mpindex/reference/compute_mpi_from_profile.md)
-  — lower-level entry point for pre-assembled deprivation profiles
-  (replaces the old
-  [`compute_mpi()`](https://yng-me.github.io/mpindex/reference/compute_mpi.md)
-  signature).
 - [`deprived()`](https://yng-me.github.io/mpindex/reference/deprived.md)
   — captures a bare cutoff expression and optional per-indicator
   settings (`collapse_fn`, `set_na_equal_to`; `.data` is unchanged).
@@ -73,10 +76,8 @@ CRAN release: 2026-06-15
 - Survey-weighted MPI via `weight`, `strata`, `cluster`, `fpc` or a
   pre-built
   [`survey::svydesign()`](https://rdrr.io/pkg/survey/man/svydesign.html)
-  object (`survey_design`) in both
-  [`compute_mpi()`](https://yng-me.github.io/mpindex/reference/compute_mpi.md)
-  and
-  [`compute_mpi_from_profile()`](https://yng-me.github.io/mpindex/reference/compute_mpi_from_profile.md).
+  object (`survey_design`) in
+  [`compute_mpi()`](https://yng-me.github.io/mpindex/reference/compute_mpi.md).
   The `survey` package is a soft dependency (`Suggests`).
 - `inference = TRUE` appends design-based standard errors and confidence
   intervals as `*_se`, `*_ci_low`, `*_ci_high` columns. Confidence level
