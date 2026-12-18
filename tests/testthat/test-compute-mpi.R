@@ -13,8 +13,7 @@ test_that("mpi computation is implemented correctly", {
 
 
 test_that("mpi computation works correctly", {
-  mpi1 <- compute_mpi(df_household, mpi_specs = mpi_specs, deprivations = deprivation_profile,
-                      include_deprivation_matrix = TRUE)
+  mpi1 <- compute_mpi(df_household, mpi_specs = mpi_specs, deprivations = deprivation_profile, include_deprivation_matrix = TRUE)
 
   expect_named(
     mpi1,

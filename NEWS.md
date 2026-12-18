@@ -1,3 +1,7 @@
+# mpindex 0.3.2
+
+* `save_mpi()` now formats the MPI sheet with fixed decimal precision: 2 for headcount ratio and intensity, 3 for MPI.
+
 # mpindex 0.3.1
 
 * Fixed ordering of indicators as defined in the specification file.
@@ -8,11 +12,11 @@
 ## Breaking changes
 
 * All argument names have dropped the `.` prefix (except `.data`). E.g. `.mpi_specs` → `mpi_specs`, `.cutoff` → `cutoff`. Passing an old dotted name now triggers an informative error naming the renamed argument and its replacement (ADR-0006).
-* `compute_mpi()` now uses a new `deprived()` helper for inline deprivation cutoffs. The previous `.deprivation_profile` list workflow is available via the new `compute_mpi_from_profile()`.
+* `compute_mpi()` now uses a new `deprived()` helper for inline deprivation cutoffs. The previous `.deprivation_profile` list workflow is still supported: pass `define_deprivation()` results as elements of `deprivations`.
 * `define_deprivation()` replaces the boolean `.collapse` argument with `.collapse_fn` — pass a function (e.g. `max`) instead of `TRUE`.
 * `save_mpi()` now delegates Excel formatting to the `tsg` package. The `.formatted_output` and `.include_table_summary` arguments have been removed.
 * Default `.names_separator` in `define_mpi_specs()` changed from `">"` to `"__"`.
-* `.mpi_specs` is now required in `define_deprivation()`, `compute_mpi_from_profile()`, and `save_mpi()`. The `getOption("mpi_specs")` default has been removed — pass the result of `define_mpi_specs()` or `global_mpi_specs()` explicitly.
+* `.mpi_specs` is now required in `define_deprivation()` and `save_mpi()`. The `getOption("mpi_specs")` default has been removed — pass the result of `define_mpi_specs()` or `global_mpi_specs()` explicitly.
 * `use_global_mpi_specs()` is deprecated. Use `global_mpi_specs()` instead.
 * `.save_as_global_options` in `define_mpi_specs()` is deprecated and no longer has any effect.
 * Minimum R version bumped to 4.1.0.
@@ -20,11 +24,10 @@
 ## New features
 
 * `compute_mpi()` — single-call API with inline `deprived()` cutoffs and a `by` argument for disaggregation.
-* `compute_mpi_from_profile()` — lower-level entry point for pre-assembled deprivation profiles (replaces the old `compute_mpi()` signature).
 * `deprived()` — captures a bare cutoff expression and optional per-indicator settings (`collapse_fn`, `set_na_equal_to`; `.data` is unchanged).
 * `global_mpi_specs()` — loads the built-in Global MPI specification. Replaces `use_global_mpi_specs()`.
 * `compute_mpi()` returns an object of class `mpi_output`.
-* Survey-weighted MPI via `weight`, `strata`, `cluster`, `fpc` or a pre-built `survey::svydesign()` object (`survey_design`) in both `compute_mpi()` and `compute_mpi_from_profile()`. The `survey` package is a soft dependency (`Suggests`).
+* Survey-weighted MPI via `weight`, `strata`, `cluster`, `fpc` or a pre-built `survey::svydesign()` object (`survey_design`) in `compute_mpi()`. The `survey` package is a soft dependency (`Suggests`).
 * `inference = TRUE` appends design-based standard errors and confidence intervals as `*_se`, `*_ci_low`, `*_ci_high` columns. Confidence level configurable via `ci_level` (default 0.95).
 
 ## Improvements
