@@ -1,7 +1,7 @@
 Package: mpindex
 Type: Package
 Title: Multidimensional Poverty Index (MPI) via the Alkire-Foster Method
-Version: 0.3.1
+Version: 0.3.2
 Authors@R: c(
     person(
       "Bhas", 
@@ -41,9 +41,9 @@ Suggests:
     rmarkdown,
     gt
 Config/testthat/edition: 3
-RoxygenNote: 7.3.3
 BugReports: https://github.com/yng-me/mpindex/issues
 URL: https://github.com/yng-me/mpindex, https://yng-me.github.io/mpindex/
 VignetteBuilder: knitr
 Depends: 
     R (>= 4.1.0)
+Config/roxygen2/version: 8.1.1

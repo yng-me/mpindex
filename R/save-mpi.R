@@ -29,9 +29,9 @@ save_mpi <- function(
   mpi_output,
   mpi_specs,
   ...,
-  filename                   = NULL,
-  include_specs              = FALSE,
-  overall_label              = "Overall",
+  filename = NULL,
+  include_specs = FALSE,
+  overall_label = "Overall",
   facade = tsg::get_tsg_facade()
 ) {
 
@@ -57,6 +57,12 @@ save_mpi <- function(
   sheets <- list()
 
   sheets[["MPI"]] <- bind_sheets(mpi_output, "index", overall_label)
+  sheets[["MPI"]] <- tsg::add_facade(
+    sheets[["MPI"]], 
+    table.decimalPrecision = c(2, 2, 3), 
+    table.decimalCols = c("headcount_ratio", "intensity", "mpi")
+  )
+
   sheets[["Headcount ratio"]] <- bind_sheets(mpi_output, "headcount_ratio", overall_label)
   sheets[["Contribution by dimension"]] <- bind_sheets(mpi_output, "contribution", overall_label)
 
@@ -93,16 +99,11 @@ get_column_labels <- function(data) {
   for(i in names(data)) {
 
     label <- attributes(data[[i]])$label
-    if(is.null(label)) {
-      label <- i
-    }
-
+    if(is.null(label)) { label <- i }
     labels <- c(labels, label)
 
   }
-
   names(labels) <- names(data)
-
   labels
 
 }
@@ -142,6 +143,7 @@ bind_sheets <- function(data, key, overall_label) {
   if(length(df) == 1 && is.null(data$overall)) { return(df[[1]]) }
 
   data_labels <- get_column_labels(df[[1]])
+
   label_offset <- 0L
 
   if(length(df) > 1) {

@@ -8,9 +8,12 @@ bind_list <- function(.data, list_data, by) {
 
 rename_indicators <- function(.data, mpi_specs = NULL) {
 
-  mpi_colnames <- dplyr::as_tibble(names(.data)) 
-  mpi_colnames <- dplyr::mutate(mpi_colnames, variable_name = value) 
-  mpi_colnames <- dplyr::left_join(mpi_colnames, mpi_specs, by = "variable_name") 
+  cols <- names(.data)
+  cols_end <- sort(cols[grepl("^d\\d{2}_i\\d{2}_", cols)])
+
+  mpi_colnames <- dplyr::as_tibble(cols_end)
+  mpi_colnames <- dplyr::mutate(mpi_colnames, variable_name = value)
+  mpi_colnames <- dplyr::left_join(mpi_colnames, mpi_specs, by = "variable_name")
   mpi_colnames <- dplyr::mutate(mpi_colnames, label = dplyr::if_else(is.na(label), to_title_case(value), label))
 
   for (i in seq_along(mpi_colnames$value)) {
@@ -30,19 +33,14 @@ rename_indicators <- function(.data, mpi_specs = NULL) {
     .data <- tsg::rename_label(.data, deprivation_score = "Deprivation score")
   }
 
-  cols <- names(.data)
-  cols_start <- cols[!grepl("^d\\d{2}_i\\d{2}_", cols)]
-  cols_end <- sort(cols[grepl("^d\\d{2}_i\\d{2}_", cols)])
-
+  # after rename_n(), so the renamed count column is kept
+  cols_start <- setdiff(names(.data), cols_end)
   .data <- dplyr::select(.data, dplyr::any_of(c(cols_start, cols_end)))
 
   .data <- dplyr::rename_with(
-    .data, 
+    .data,
     ~ sub("^d\\d{2}_i\\d{2}_", "", .)
   )
-
-  
-
   return(.data)
 }
 

@@ -117,8 +117,8 @@ compute_mpi_from_profile <- function(
   # --- Per-cutoff computation ---------------------------------------------
   for (i in seq_along(p_cutoffs)) {
     dep_label <- set_dep_label(p_cutoffs, i)
-    dm_temp   <- deprivation_matrix[[dep_label]]
-    dm_svy    <- svy_for_dm(dm_temp)
+    dm_temp <- deprivation_matrix[[dep_label]]
+    dm_svy <- svy_for_dm(dm_temp)
 
     incidence_temp_exp <- compute_headcount_ratio(
       dm_temp,
@@ -161,7 +161,8 @@ compute_mpi_from_profile <- function(
   )
 
   if (include_deprivation_matrix) {
-    dm_n    <- names(deprivation_matrix)
+    dm_n <- names(deprivation_matrix)
+
     join_by <- uid_col
 
     mpi_output[["deprivation_matrix"]] <- stats::setNames(

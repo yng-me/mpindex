@@ -23,8 +23,8 @@ create_deprivation_matrix <- function(
   dep_matrix <- list()
 
   dep_matrix_ref <- dplyr::select(.data, !!as.name(join_by), dplyr::any_of(by_cols), ...)
-  dep_matrix_ref <- bind_list(dep_matrix_ref, deprivation_profile, join_by) 
-  
+  dep_matrix_ref <- bind_list(dep_matrix_ref, deprivation_profile, join_by)
+
   dep_matrix_ref <- dplyr::mutate(
     dep_matrix_ref,
     deprivation_score = rowSums(
@@ -43,7 +43,7 @@ create_deprivation_matrix <- function(
   )
 
   dep_matrix[["uncensored"]] <- dplyr::rename_with(
-    dep_matrix_u, 
+    dep_matrix_u,
     ~ sub("_unweighted$", "", .)
   )
 
@@ -51,7 +51,7 @@ create_deprivation_matrix <- function(
   p_cutoffs <- set_k_label(cutoffs)
 
   for (k in seq_along(cutoffs)) {
-    
+
     dep_label <- set_dep_label(p_cutoffs, k)
 
     dep_matrix_k <- dplyr::mutate(
@@ -75,15 +75,16 @@ create_deprivation_matrix <- function(
       deprivation_score,
       dplyr::ends_with("_censored")
     )
-  
+
     dep_matrix[[dep_label]] <- dplyr::rename_with(
-      dep_matrix_k, 
+      dep_matrix_k,
       ~ sub("_unweighted_censored$", "", .)
     )
 
   }
 
   class(dep_matrix) <- c("mpi_dm", class(dep_matrix))
+
   return(dep_matrix)
 
 }
